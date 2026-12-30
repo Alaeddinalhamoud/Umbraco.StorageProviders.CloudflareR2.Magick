@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>StorageProviders.Umbraco.CloudflareR2.Magick</PackageId>
+    <Version>1.0.0</Version>
+    <Title>Umbraco Storage Providers - Cloudflare R2 - Magick.NET Image Processing</Title>
+    <Description>Community-maintained Magick.NET image processing and on-demand image transformation cache for the Cloudflare R2 storage provider for Umbraco CMS 17, 18, and 19. Not affiliated with or endorsed by Cloudflare, Inc. or Umbraco HQ.</Description>
+    <PackageTags>umbraco-marketplace umbraco cloudflare r2 magick.net image-processing community</PackageTags>
+    <Authors>Alaeddin Alhamoud</Authors>
+    <Company>Umbraco Community</Company>
+    <PackageProjectUrl>https://github.com/Alaeddinalhamoud/Umbraco.StorageProviders.CloudflareR2.Magick</PackageProjectUrl>
+    <RepositoryUrl>$(PackageProjectUrl).git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial release with on-demand image resizing, cropping, format conversion, and R2 variant caching for Umbraco CMS 17, 18, and 19. Full release notes at $(PackageProjectUrl)/blob/main/RELEASE_NOTES.md</PackageReleaseNotes>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" NoWarn="NU1901,NU1902,NU1903,NU1904" />
+    <PackageReference Include="StorageProviders.Umbraco.CloudflareR2" />
+    <PackageReference Include="Umbraco.JsonSchema.Extensions" PrivateAssets="all" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="README.md" Visible="false" />
+    <None Include="..\..\RELEASE_NOTES.md" Pack="true" PackagePath="RELEASE_NOTES.md" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="buildTransitive\Umbraco.StorageProviders.CloudflareR2.Magick.props" PackagePath="buildTransitive/$(PackageId).props" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_JsonSchemaFile>appsettings-schema.Umbraco.StorageProviders.CloudflareR2.Magick.json</_JsonSchemaFile>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="$(_JsonSchemaFile)" PackagePath="" Visible="false" />
+    <Clean Include="$(_JsonSchemaFile)" />
+  </ItemGroup>
+
+  <Target Name="GenerateAppsettingsSchema" Condition="'$(TargetFramework)' == 'net10.0'" BeforeTargets="Build;CopyUmbracoJsonSchemaFiles" Inputs="$(TargetPath)" Outputs="$(_JsonSchemaFile)">
+    <Message Text="Generating $(_JsonSchemaFile)" Importance="high" />
+    <JsonSchemaGenerate AssemblyPath="$(TargetPath)" TypeName="UmbracoStorageProvidersCloudflareR2MagickSchema" OutputPath="$(MSBuildThisFileDirectory)$(_JsonSchemaFile)" />
+    <ItemGroup>
+      <FileWrites Include="$(_JsonSchemaFile)" />
+    </ItemGroup>
+  </Target>
+</Project>
