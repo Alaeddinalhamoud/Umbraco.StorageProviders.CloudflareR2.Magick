@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <PackageId>StorageProviders.Umbraco.CloudflareR2.Magick</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Title>Umbraco Storage Providers - Cloudflare R2 - Magick.NET Image Processing</Title>
     <Description>Community-maintained Magick.NET image processing and on-demand image transformation cache for the Cloudflare R2 storage provider for Umbraco CMS 17, 18, and 19. Not affiliated with or endorsed by Cloudflare, Inc. or Umbraco HQ.</Description>
     <PackageTags>umbraco-marketplace umbraco cloudflare r2 magick.net image-processing community</PackageTags>
@@ -11,8 +11,9 @@
     <PackageProjectUrl>https://github.com/Alaeddinalhamoud/Umbraco.StorageProviders.CloudflareR2.Magick</PackageProjectUrl>
     <RepositoryUrl>$(PackageProjectUrl).git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Initial release with on-demand image resizing, cropping, format conversion, and R2 variant caching for Umbraco CMS 17, 18, and 19. Full release notes at $(PackageProjectUrl)/blob/main/RELEASE_NOTES.md</PackageReleaseNotes>
+    <PackageReleaseNotes>Adds a NuGet package icon representing Umbraco, Cloudflare R2, image processing, and Magick.NET. Full release notes at $(PackageProjectUrl)/blob/main/RELEASE_NOTES.md</PackageReleaseNotes>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
@@ -22,6 +23,7 @@
     <PackageReference Include="Umbraco.Cms.Web.Common" NoWarn="NU1901,NU1902,NU1903,NU1904" />
     <PackageReference Include="StorageProviders.Umbraco.CloudflareR2" />
     <PackageReference Include="Umbraco.JsonSchema.Extensions" PrivateAssets="all" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="icon.png" Visible="false" />
     <None Include="..\..\README.md" Pack="true" PackagePath="README.md" Visible="false" />
     <None Include="..\..\RELEASE_NOTES.md" Pack="true" PackagePath="RELEASE_NOTES.md" Visible="false" />
   </ItemGroup>

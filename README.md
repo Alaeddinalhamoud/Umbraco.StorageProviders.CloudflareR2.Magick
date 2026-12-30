@@ -1,4 +1,4 @@
-﻿# Magick.NET image processing for Umbraco on Cloudflare R2
+# Magick.NET image processing for Umbraco on Cloudflare R2
 
 `StorageProviders.Umbraco.CloudflareR2.Magick` adds on-demand resizing, cropping and format conversion to the Cloudflare R2 media provider. Magick.NET processes the original image and can store the generated variants in the same R2 bucket.
 
@@ -14,7 +14,7 @@ Use the latest patch release available for your Umbraco version. Follow the [Clo
 Run this command from the Umbraco application project. The package depends on `StorageProviders.Umbraco.CloudflareR2` 1.0.0 or later.
 
 ```console
-dotnet add package StorageProviders.Umbraco.CloudflareR2.Magick --version 1.0.0
+dotnet add package StorageProviders.Umbraco.CloudflareR2.Magick --version 1.0.1
 ```
 
 In `Program.cs`, register Magick.NET after the R2 media filesystem and before `.Build()`. Both extensions are in the `Umbraco.Cms.Core.DependencyInjection` namespace.

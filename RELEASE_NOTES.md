@@ -1,4 +1,8 @@
-﻿# Release notes
+# Release notes
+
+## 1.0.1
+
+- Adds a NuGet package icon representing Umbraco, Cloudflare R2, image processing, and Magick.NET.
 
 ## 1.0.0
 
