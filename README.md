@@ -9,6 +9,24 @@
 
 Use the latest patch release available for your Umbraco version. Follow the [Cloudflare R2 storage provider setup](https://github.com/Alaeddinalhamoud/Umbraco.StorageProviders.CloudflareR2#readme) to configure the bucket, credentials and media delivery mode.
 
+## Cost comparison with Azure Blob Storage
+
+Cloudflare R2 is typically cheaper than an Azure Storage account for Umbraco media because R2 has no egress charges and includes monthly free storage and operations. The table compares pay-as-you-go USD list prices for Cloudflare R2 Standard storage with Azure Blob Storage Hot tier, locally redundant storage (LRS), in East US, checked in December 2026.
+
+| Item | Cloudflare R2 | Azure Blob Storage (Hot, LRS, East US) |
+| --- | --- | --- |
+| Storage | $0.015/GB-month for existing pay-as-you-go subscriptions until March 15, 2027; $0.0185/GB-month for new subscriptions from January 1, 2027, and for existing subscriptions from March 15, 2027 | $0.0208/GB-month (first 50 TB) |
+| Uploads / writes | Class A: $4.50 per million requests after 1 million free per month | Write operations: $5.00 per million ($0.05 per 10,000) |
+| Downloads / reads | Class B: $0.36 per million requests after 10 million free per month | Read operations: $0.40 per million ($0.004 per 10,000) |
+| Internet egress | Free | First 100 GB/month free, then from $0.08/GB with Internet routing ($0.087/GB with default Microsoft routing) |
+| Monthly free tier | 10 GB-month storage, 1 million Class A requests and 10 million Class B requests | No ongoing free allowance comparable to R2's monthly tiers |
+
+At the $0.015/GB-month R2 rate, R2 storage is about 28% cheaper than Azure Hot LRS; at the $0.0185/GB-month rate it is about 11% cheaper. R2 write and read operations are each about 10% cheaper per million requests, before R2's free monthly allowances. Egress is the largest difference: the first 100 GB/month is free on Azure and data transfer out is then charged, while direct R2 egress is free.
+
+For example, storing 100 GB, uploading 500,000 files, downloading 10 million times and transferring 500 GB to the internet in one month would cost about $1.35 at the current R2 rate (about $1.67 at the January 2027 rate) versus about $40.58 on Azure Blob Hot LRS in East US ($2.08 storage, $2.50 writes, $4.00 reads and $32.00 egress).
+
+Azure prices vary by region, redundancy, access tier and agreement, and Cloudflare rounds billable usage up to the next billing unit. Direct R2 egress is free; if you use `ApplicationProxied` delivery, your application host's bandwidth charges still apply. See [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/), [Azure Blob Storage pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/) and [Azure bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/).
+
 ## Install and register
 
 Run this command from the Umbraco application project. The package depends on `StorageProviders.Umbraco.CloudflareR2` 1.0.0 or later.
