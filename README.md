@@ -23,7 +23,17 @@ Cloudflare R2 is typically cheaper than an Azure Storage account for Umbraco med
 
 At the $0.015/GB-month R2 rate, R2 storage is about 28% cheaper than Azure Hot LRS; at the $0.0185/GB-month rate it is about 11% cheaper. R2 write and read operations are each about 10% cheaper per million requests, before R2's free monthly allowances. Egress is the largest difference: the first 100 GB/month is free on Azure and data transfer out is then charged, while direct R2 egress is free.
 
-For example, storing 100 GB, uploading 500,000 files, downloading 10 million times and transferring 500 GB to the internet in one month would cost about $1.35 at the current R2 rate (about $1.67 at the January 2027 rate) versus about $40.58 on Azure Blob Hot LRS in East US ($2.08 storage, $2.50 writes, $4.00 reads and $32.00 egress).
+For example, a site that stores 100 GB, uploads 500,000 files, serves 10 million downloads and transfers 500 GB to the internet in one month would pay:
+
+| Monthly usage | Cloudflare R2 at $0.015/GB-month | Cloudflare R2 at $0.0185/GB-month (from 2027) | Azure Blob Hot LRS, East US |
+| --- | --- | --- | --- |
+| 100 GB storage | $1.35 (90 billable GB after 10 GB free) | $1.67 (90 billable GB after 10 GB free) | $2.08 |
+| 500,000 uploads | $0.00 (within 1 million free Class A requests) | $0.00 (within 1 million free Class A requests) | $2.50 |
+| 10 million downloads | $0.00 (within 10 million free Class B requests) | $0.00 (within 10 million free Class B requests) | $4.00 |
+| 500 GB internet egress | $0.00 | $0.00 | $32.00 (400 GB after 100 GB free) |
+| **Total** | **$1.35** | **$1.67** | **$40.58** |
+
+That month costs about $39.23 (97%) less on R2 at the current storage rate, or $38.91 (96%) less at the 2027 rate. The 500,000 uploads and 10 million downloads are free within R2's monthly allowances, while the same requests add $6.50 per month on Azure on their own.
 
 Azure prices vary by region, redundancy, access tier and agreement, and Cloudflare rounds billable usage up to the next billing unit. Direct R2 egress is free; if you use `ApplicationProxied` delivery, your application host's bandwidth charges still apply. See [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/), [Azure Blob Storage pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/) and [Azure bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/).
 
